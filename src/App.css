@@ -51,3 +51,20 @@ button:hover { opacity: 0.9; }
 .btn-stop { background-color: #f44336; color: white; }
 .btn-secondary { background-color: #008CBA; color: white; }
 button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+
+.visualizer-canvas {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  /* Optional: faint border to see the area */
+  /* border: 1px dashed #ddd; */
+}
+
+/* Ensure the container doesn't collapse when empty to prevent layout shifts */
+.visualizer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}

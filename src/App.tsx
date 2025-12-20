@@ -1,10 +1,19 @@
 import { useVoiceRecorder } from "./hooks/useVoiceRecorder";
 import { TranscriptBox } from "./components/TranscriptBox";
 import { Controls } from "./components/Controls";
+import { AudioVisualizer } from "./components/AudioVisualizer"; // Import it
 import "./App.css";
 
 function App() {
-  const { isListening, transcript, startRecording, stopRecording, clearTranscript } = useVoiceRecorder();
+  // Grab mediaStream from the hook
+  const { 
+    isListening, 
+    transcript, 
+    mediaStream, 
+    startRecording, 
+    stopRecording, 
+    clearTranscript 
+  } = useVoiceRecorder();
 
   const handleCopy = () => {
     navigator.clipboard.writeText(transcript);
@@ -17,6 +26,11 @@ function App() {
       
       <div className="status-indicator">
         Status: {isListening ? <span className="live">🔴 Live Recording</span> : "Idle"}
+      </div>
+
+      {/* Insert Visualizer Here - Only shows when recording */}
+      <div className="visualizer-container" style={{ height: "60px", marginBottom: "20px" }}>
+        {isListening && <AudioVisualizer stream={mediaStream} />}
       </div>
 
       <TranscriptBox text={transcript} />
